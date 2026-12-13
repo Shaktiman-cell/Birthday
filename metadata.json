@@ -1,0 +1,6 @@
+{
+  "name": "For Laataa — A Birthday Chronicle",
+  "description": "A poetic white-textured literary birthday story written for Laataa beneath a painted sky of towering clouds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

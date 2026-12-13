@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Lora", Georgia, serif;
+
+  /* Archival White Paper & Ink Palette harmonized with the reference painting */
+  --color-paper: #FAF8F3;
+  --color-paper-warm: #F4EFE6;
+  --color-paper-card: #FDFCF9;
+  --color-ink: #1D1B18;
+  --color-ink-muted: #5C574F;
+  --color-ink-faint: #8C857B;
+
+  /* Accents sampled from the painted landscape */
+  --color-cerulean: #175676;
+  --color-apricot: #C87D55;
+  --color-dusk-rose: #A65E5E;
+  --color-meadow: #526634;
+}
+
+@layer base {
+  html {
+    background-color: #FAF8F3;
+    color: #1D1B18;
+    font-family: var(--font-serif);
+  }
+
+  body {
+    background-color: #FAF8F3;
+    color: #1D1B18;
+    overflow-x: hidden;
+  }
+}
+
+/* Tactile cotton-rag white paper grain overlay */
+.paper-texture {
+  background-color: #FAF8F3;
+  background-image:
+    radial-gradient(at 15% 12%, rgba(23, 86, 118, 0.045) 0px, transparent 55%),
+    radial-gradient(at 85% 20%, rgba(217, 138, 95, 0.075) 0px, transparent 50%),
+    radial-gradient(at 75% 85%, rgba(166, 94, 94, 0.045) 0px, transparent 55%),
+    radial-gradient(at 20% 80%, rgba(82, 102, 52, 0.04) 0px, transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.042 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+}
+
+/* Elevated ivory manuscript sheet texture */
+.manuscript-sheet {
+  background-color: #FDFCF9;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(244, 239, 230, 0.45) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='sheetFiber'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23sheetFiber)'/%3E%3C/svg%3E");
+}
+
+/* Soft painterly vignette over the reference sky backdrop */
+.sky-veil {
+  background:
+    linear-gradient(180deg, rgba(250, 248, 243, 0.86) 0%, rgba(250, 248, 243, 0.76) 45%, rgba(250, 248, 243, 0.96) 90%, #FAF8F3 100%),
+    linear-gradient(90deg, rgba(250, 248, 243, 0.94) 0%, rgba(250, 248, 243, 0.78) 55%, rgba(250, 248, 243, 0.45) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
